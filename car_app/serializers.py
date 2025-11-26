@@ -1,9 +1,13 @@
 from .models import Car
 from rest_framework import serializers
 
-class CarSerializer(serializers.ModelSerializer):
+from rest_framework import serializers
+from .models import Telephone
+
+class TelephoneSerializer(serializers.ModelSerializer):
     class Meta:
-        model = Car
-        fields='__all__'
+        model = Telephone
+        fields = "__all__"
+
 
 

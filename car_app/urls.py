@@ -1,12 +1,24 @@
 from django.urls import path
 from .views import CarListApiView,CarCreateApiView,CarEditApiView,CarDeleteApiView
 
-urlpatterns=[
-    path('cars/',CarListApiView.as_view(),name='cars'),
-    path('cars/create/',CarCreateApiView.as_view(),name='cars_create'),
-    path('cars/edit/<int:pk>/',CarEditApiView.as_view(),name='edit'),
-    path('cars/delete/<int:pk>/',CarDeleteApiView.as_view(),name='car-delete')
+from django.urls import path
+from .views import (
+
+    TelephoneDetailDelete,
+    TelephoneCreate,
+    TelephoneUpdate,
+    TelephoneList,
+    TelephoneMixed
+)
+
+urlpatterns = [
+    path("detail-delete/<int:pk>/", TelephoneDetailDelete.as_view()),
+    path("create/", TelephoneCreate.as_view()),
+    path("update/<int:pk>/", TelephoneUpdate.as_view()),
+    path("list/", TelephoneList.as_view()),
+    path("mixed/", TelephoneMixed.as_view()),
 ]
+
 
 
 

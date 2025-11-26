@@ -5,20 +5,10 @@ from rest_framework import generics
 # Create your views here.
 
 
-class CarListApiView(generics.ListAPIView):
-    queryset=Car.objects.all()
-    serializer_class = CarSerializer
+from rest_framework import generics
+from .models import Telephone
+from .serializers import TelephoneSerializer
 
-
-class CarCreateApiView(generics.CreateAPIView):
-    queryset = Car.objects.all()
-    serializer_class = CarSerializer
-
-class CarEditApiView(generics.UpdateAPIView):
-    queryset = Car.objects.all()
-    serializer_class = CarSerializer
-    lookup_field = 'pk'
-
-class CarDeleteApiView(generics.DestroyAPIView):
-    queryset = Car.objects.all()
-    serializer_class = CarSerializer
+class TelephoneDetailDelete(generics.RetrieveDestroyAPIView):
+    queryset = Telephone.objects.all()
+    serializer_class = TelephoneSerializer
